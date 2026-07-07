@@ -115,7 +115,6 @@ const getAllProduct = asyncHandler(async (req, res) => {
   } = req.query;
 
   // filtering by category | brand
-
   const query = {};
   if (category && category !== "default") {
     query.category = category;
