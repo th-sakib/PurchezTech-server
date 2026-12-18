@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import { globalError, notFound } from "./middlewares/error.middleware.js";
+import connectDb from "./db/db.js";
 
 import {
   getAllProduct,
@@ -18,6 +19,20 @@ app.use(
     credentials: true,
   })
 );
+
+// connecting database
+let connection;
+app.use(async (req, res, next) => {
+  try {
+    connection ??= connectDb();
+    await connection;
+    next();
+  } catch (error) {
+    connection = null;
+    console.error("mongodb connection error:", error);
+    res.status(500).json({ message: "Database connection failed" });
+  }
+});
 
 app.use(express.json({ limit: "16kb" }));
 app.use(express.urlencoded({ extended: true, limit: "16kb" }));
