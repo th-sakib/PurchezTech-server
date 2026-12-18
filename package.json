@@ -7,6 +7,9 @@
   "repository": "git@github.com:th-sakib/PurchezTech-server.git",
   "author": "th-sakib",
   "license": "MIT",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "start": "node ./src/index.js",
     "dev": "nodemon ./src/index.js"
