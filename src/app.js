@@ -65,3 +65,4 @@ app.use(notFound);
 app.use(globalError);
 
 export { app };
+export default app;
