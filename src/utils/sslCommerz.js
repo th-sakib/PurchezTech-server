@@ -13,11 +13,25 @@ const sslInit = async (data) => {
     sslCommerzConfig.is_live
   );
 
+  console.log("SSL init start", {
+    hasStoreId: !!sslCommerzConfig.store_id,
+    hasPass: !!sslCommerzConfig.store_passwd,
+    isLive: sslCommerzConfig.is_live,
+    successUrl: data.success_url,
+  });
+
   try {
     const response = await sslcz.init(data);
+    console.log("SSL init response:", JSON.stringify(response));
     return response;
   } catch (error) {
-    console.log("payment initialization error", error);
+    console.error("SSL init error:", {
+      name: error.name,
+      message: error.message,
+      code: error.code,
+      cause: error.cause?.message,
+    });
+    throw error;
   }
 };
 
