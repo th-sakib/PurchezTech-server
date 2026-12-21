@@ -23,6 +23,11 @@ const sslInit = async (data) => {
   try {
     const response = await sslcz.init(data);
     console.log("SSL init response:", JSON.stringify(response));
+    if (!response || !response.status === SUCCESS || !response.GatewayPageURL) {
+      throw new Error(
+        `SSLCommerz init failed: ${response?.failedreason || response?.message || "unknown error"}`
+      );
+    }
     return response;
   } catch (error) {
     console.error("SSL init error:", {

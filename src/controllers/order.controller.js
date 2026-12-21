@@ -73,6 +73,7 @@ const createOrder = asyncHandler(async (req, res) => {
     });
   } else {
     console.log("Cart Items are empty or not provided");
+    throw "cart Items are empty";
   }
 
   const sslResponse = await sslInit(data);
